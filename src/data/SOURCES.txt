@@ -1,0 +1,8 @@
+Data used in Mapmania
+
+Maps, lakes, rivers and city check: Natural Earth (public domain)
+US states: US Census Bureau through us-atlas
+City names and populations: GeoNames, geonames.org, CC BY 4.0. Some figures were updated.
+Where people live: WorldPop, worldpop.org, University of Southampton, Global 2015-2030 R2025A, CC BY 4.0. Reduced to quarter-degree cells.
+Population and GDP: World Bank, CC BY 4.0, and the International Monetary Fund DataMapper
+Country areas: mledoze/countries, ODbL 1.0

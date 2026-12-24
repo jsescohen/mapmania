@@ -1,0 +1,16 @@
+{
+  "appId": "com.mapmania.app",
+  "appName": "Mapmania",
+  "webDir": "www",
+  "backgroundColor": "#000000",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false
+  },
+  "plugins": {
+    "Keyboard": {
+      "resize": "native",
+      "style": "DARK"
+    }
+  }
+}

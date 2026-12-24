@@ -1,0 +1,75 @@
+{
+  "name": "mapmania",
+  "productName": "Mapmania",
+  "version": "0.7.0",
+  "description": "Geography games",
+  "main": "src/main.js",
+  "author": "Mapmania",
+  "private": true,
+  "scripts": {
+    "data": "node scripts/build-data.mjs",
+    "bundle": "node scripts/bundle.mjs",
+    "build": "npm run data && npm run bundle",
+    "start": "npm run build && electron .",
+    "test": "node --test \"test/*.test.mjs\"",
+    "dist": "npm run build && electron-builder --win --publish never",
+    "test:app": "node test/packaged.mjs release/win-unpacked/Mapmania.exe",
+    "phone": "npm run data && node scripts/bundle.mjs --phone"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/keyboard": "^9.0.0",
+    "@fontsource-variable/inter": "^5.3.2",
+    "d3-geo": "^3.1.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "flag-icons": "^7.9.0",
+    "topojson-client": "^3.1.0",
+    "us-atlas": "^3.0.1",
+    "world-atlas": "^2.0.2"
+  },
+  "build": {
+    "appId": "com.mapmania.app",
+    "productName": "Mapmania",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "package.json",
+      "src/main.js",
+      "src/preload.js",
+      "src/renderer/index.html",
+      "src/renderer/style.css",
+      "dist/**",
+      "!dist/globe-check.js",
+      "!dist/outline-sheet.js",
+      "build/icon.png"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "icon": "build/icon.png",
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": true,
+      "artifactName": "Mapmania-Setup-${version}.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "jsescohen",
+      "repo": "mapmania"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jsescohen/mapmania.git"
+  }
+}
