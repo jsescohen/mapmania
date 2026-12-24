@@ -39,8 +39,9 @@ export async function check(say) {
   try {
     const reply = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { signal: AbortSignal.timeout(10000) });
     if (!reply.ok) throw new Error(reply.status);
-    const next = (await reply.json()).tag_name.replace(/^v/, '');
-    onUpdate(isNewer(next, version) ? { state: 'available', version: next } : { state: 'none' });
+    const { tag_name: tag, assets } = await reply.json(), next = tag.replace(/^v/, '');
+    // The iPhone file can arrive a while after the Windows one.
+    onUpdate(isNewer(next, version) && assets.some((f) => f.name.endsWith('.ipa')) ? { state: 'available', version: next } : { state: 'none' });
   } catch { onUpdate({ state: 'error' }); }
 }
 window.desktop?.onUpdate(onUpdate);

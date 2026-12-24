@@ -46,15 +46,28 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with: { name: phone-check, path: 'out/phone-*' }
-  publish:
+  # Windows goes out as soon as it is ready. The iPhone file joins the same release later, because GitHub's Macs can have a long queue.
+  publish-windows:
     if: startsWith(github.ref, 'refs/tags/')
-    needs: [windows, iphone]
+    needs: windows
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/download-artifact@v8
-        with: { pattern: '{windows,iphone}', path: files, merge-multiple: true }
+        with: { name: windows, path: files }
       - run: gh release create "$GITHUB_REF_NAME" files/* --repo "$GITHUB_REPOSITORY" --title "Mapmania ${GITHUB_REF_NAME#v}" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+  publish-iphone:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [iphone, publish-windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { name: iphone, path: files }
+      - run: gh release upload "$GITHUB_REF_NAME" files/*.ipa --repo "$GITHUB_REPOSITORY" --clobber
         env:
           GH_TOKEN: ${{ github.token }}
