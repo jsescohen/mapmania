@@ -45,5 +45,14 @@ else
     until [ "${SECONDS_IN:-0}" -ge "$((10#${shot%%-*}))" ]; do sleep 1; SECONDS_IN=$((${SECONDS_IN:-0} + 1)); done
     xcrun simctl io "$phone" screenshot "out/phone-$shot.png"
   done
+  # The outcome the page saved, read from the app's own storage.
+  python3 - "$(xcrun simctl get_app_container "$phone" com.mapmania.app data)" <<'PY'
+import pathlib, re, sys
+raw = b''.join(p.read_bytes() for p in pathlib.Path(sys.argv[1]).rglob('*') if p.is_file() and 'localstorage' in p.name.lower())
+found = [m.decode('utf-16-le') for m in re.findall(rb'(?:(?:P\x00R\x00O\x00B\x00L\x00E\x00M\x00S\x00|A\x00L\x00L\x00 \x00)(?:[\x20-\x7e]\x00)+)', raw)]
+print(found)
+pathlib.Path('out/phone-result.txt').write_text('\n'.join(found))
+sys.exit(0 if found and all(f.startswith('ALL 19 GAMES OPENED') for f in found) else 1)
+PY
   xcrun simctl spawn "$phone" log show --last 3m --style compact --predicate 'process == "App"' | grep -iE "error|exception" | tail -40 > out/phone-log.txt || true
 fi

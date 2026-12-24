@@ -28,6 +28,12 @@
   for (const river of ['Nile', 'Congo', 'Niger', 'Zambezi']) { box.value = river; box.dispatchEvent(new Event('input')); await wait(80); }
   const sign = document.createElement('div');
   sign.textContent = problems.length ? 'PROBLEMS: ' + problems.join(' | ') : `ALL ${opened} GAMES OPENED`;
-  sign.style.cssText = `position:fixed;left:0;right:0;bottom:90px;padding:14px;z-index:9;font-size:18px;text-align:center;color:#000;background:${problems.length ? '#ff5a4d' : '#4de37a'}`;
+  sign.style.cssText = `position:fixed;left:0;right:0;top:230px;padding:14px;z-index:9;font-size:16px;text-align:center;color:#000;background:${problems.length ? '#ff5a4d' : '#4de37a'}`;
   document.body.append(sign);
+  // The keyboard is open here: the game has to end above it.
+  await wait(1500);
+  const bottom = Math.round(document.querySelector('.stage').getBoundingClientRect().bottom), room = Math.round(visualViewport.height);
+  sign.textContent += ` | game ends at ${bottom}, visible ${room} of ${innerHeight}`;
+  if (bottom > room + 1) { sign.textContent = 'PROBLEMS: keyboard covers the game. ' + sign.textContent; sign.style.background = '#ff5a4d'; }
+  localStorage.setItem('tour', sign.textContent);
 })();

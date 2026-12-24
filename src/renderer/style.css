@@ -158,6 +158,7 @@ body:has(.play, .countdown) .update { display: none; }
   html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; }
   input { -webkit-user-select: text; min-width: 0; }
   #app { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  #app.typing { padding-bottom: 0; }
   .home { padding: 16px 14px 28px; align-content: start; }
   .brand h1 { font-size: 46px; }
   .brand p { font-size: 15px; }
