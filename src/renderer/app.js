@@ -1300,17 +1300,14 @@ function ringCity({ scope, game, questions = 99 }) {
   ask();
 }
 
-// A phone keyboard covers the page instead of shrinking it, so fit the game into the part that is still visible.
-const seen = window.visualViewport;
-if (seen && matchMedia('(pointer: coarse)').matches) {
-  const fit = () => {
-    root.style.height = `${seen.height}px`;
-    root.classList.toggle('typing', innerHeight - seen.height > 120);
-    scrollTo(0, 0);
-  };
-  seen.addEventListener('resize', fit);
-  seen.addEventListener('scroll', fit);
-}
+// The iPhone keyboard covers the page instead of shrinking it, so fit the game into the part above it.
+const fit = (keyboard) => {
+  root.style.height = keyboard ? `${innerHeight - keyboard}px` : '';
+  root.classList.toggle('typing', keyboard > 0);
+  scrollTo(0, 0);
+};
+addEventListener('keyboardWillShow', (e) => fit(e.keyboardHeight));
+addEventListener('keyboardWillHide', () => fit(0));
 
 home();
 check();

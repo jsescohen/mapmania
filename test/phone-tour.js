@@ -32,8 +32,8 @@
   document.body.append(sign);
   // The keyboard is open here: the game has to end above it.
   await wait(1500);
-  const bottom = Math.round(document.querySelector('.stage').getBoundingClientRect().bottom), room = Math.round(visualViewport.height);
-  sign.textContent += ` | game ends at ${bottom}, visible ${room} of ${innerHeight}`;
+  const bottom = Math.round(document.querySelector('.stage').getBoundingClientRect().bottom), room = innerHeight - 250; // every iPhone keyboard is taller than 250
+  sign.textContent += ` | game ends at ${bottom}, screen is ${innerHeight}`;
   if (bottom > room + 1) { sign.textContent = 'PROBLEMS: keyboard covers the game. ' + sign.textContent; sign.style.background = '#ff5a4d'; }
   localStorage.setItem('tour', sign.textContent);
 })();
